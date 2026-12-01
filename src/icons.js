@@ -1,0 +1,68 @@
+// Line icons on a 24px grid, 1.75 stroke. Values are SVG inner markup (path data unless it starts with "<").
+const P = {
+  merge: 'M6 3v4c0 3.5 6 4.5 6 8.5V21 M18 3v4c0 3.5-6 4.5-6 8.5 M9 18l3 3 3-3',
+  split: 'M12 3v5.5 M12 8.5c0 3.5-6 4.5-6 8.5v4 M12 8.5c0 3.5 6 4.5 6 8.5v4 M3 18l3 3 3-3 M15 18l3 3 3-3',
+  trash: 'M4 7h16 M10 11v6 M14 11v6 M6 7l1 13h10l1-13 M9 7V4h6v3',
+  extract: 'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z M14 3v5h5 M12 18v-7 M9 14l3-3 3 3',
+  grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  camera: 'M4 8.5A2 2 0 0 1 6 6.5h2l1.5-2h5l1.5 2h2a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
+  compress: 'M4 14h6v6 M20 10h-6V4 M14 10l7-7 M3 21l7-7',
+  bandage: 'M10.6 3.6l9.8 9.8a3.5 3.5 0 0 1 0 5l0 0a3.5 3.5 0 0 1-5 0L5.6 8.6a3.5 3.5 0 0 1 0-5l0 0a3.5 3.5 0 0 1 5 0z M10.5 12h.01 M12 10.5h.01 M13.5 12h.01 M12 13.5h.01',
+  scanText: 'M4 8V5a1 1 0 0 1 1-1h3 M16 4h3a1 1 0 0 1 1 1v3 M20 16v3a1 1 0 0 1-1 1h-3 M8 20H5a1 1 0 0 1-1-1v-3 M8 9h8 M8 12h8 M8 15h5',
+  image: 'M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z M4 16l5-5 4 4 3-3 4 4 M15.5 8.5h.01',
+  images: 'M7.5 7.5h12a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z M4 16.5V5a1 1 0 0 1 1-1h11.5 M7.5 17.5l4-4 3 3 2-2 4 4',
+  doc: 'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z M14 3v5h5 M8.5 13h7 M8.5 17h5',
+  slides: 'M3 4h18 M4 4v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V4 M12 15v5 M8.5 21l3.5-1 3.5 1 M8 11.5l3-3 2 2 3-3',
+  table: 'M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z M4 9.5h16 M4 14.5h16 M10 9.5V20',
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c2.6 3 2.6 15 0 18 M12 3c-2.6 3-2.6 15 0 18',
+  archive: 'M3.5 5h17v4h-17z M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9 M10 13h4',
+  rotate: 'M20 12a8 8 0 1 1-2.34-5.66 M20 4v5h-5',
+  rotateLeft: 'M4 12a8 8 0 1 0 2.34-5.66 M4 4v5h5',
+  hash: 'M9.5 4L7.5 20 M16.5 4l-2 16 M4.5 9h16 M3.5 15h16',
+  drop: 'M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z',
+  crop: 'M6 2v14a2 2 0 0 0 2 2h14 M2 6h14a2 2 0 0 1 2 2v14',
+  pencil: 'M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z M14 6l3 3',
+  unlock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  signature: 'M3 16.5c2.5-5 4.5-9 6-9s-1 8 1 8 3-4.5 4-4.5-.2 3.5 1.8 3.5 2.7-1.5 5.2-1.5 M3 20.5h18',
+  redact: '<path d="M4 6h16M4 18h9"/><rect x="4" y="10" width="16" height="4" rx="1" fill="currentColor"/>',
+  compare: '<rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/><path d="M5.5 8.5h2.5M16 12.5h2.5M16 16h2.5"/>',
+  sparkles: 'M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z',
+  translate: 'M4 5h8 M8 3v2 M10.5 5c0 4-3 7-6.5 8 M6 9c1 2 3 3.5 5 4 M13 21l4-9 4 9 M14.4 18h5.2',
+  cursor: 'M5.5 3.5l13 7.5-5.5 1.8-2.3 5.7z',
+  text: 'M5 7V5h14v2 M12 5v14 M9 19h6',
+  rect: '<rect x="4" y="6" width="16" height="12" rx="1.5"/>',
+  highlighter: 'M9.5 10.5l-5 5V19h3.5l5-5 M14 5.5l4.5 4.5-6 6-4.5-4.5z M3 21.5h18',
+  eraser: 'M7.5 20.5h12 M5 15l9.5-9.5 5 5-8 8H8.5z M10 10l5 5',
+  undo: 'M9 14L4 9l5-5 M4 9h11a5 5 0 0 1 0 10h-3',
+  calendar: '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>',
+  initials: 'M3 18l4-12 4 12 M4.4 14h5.2 M14 18v-6 M14 14a3 3 0 0 1 6 0v4',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20.5 20.5L16 16',
+  plus: 'M12 5v14 M5 12h14',
+  close: 'M6 6l12 12 M18 6L6 18',
+  chevronLeft: 'M15 5l-7 7 7 7',
+  chevronDown: 'M6 9l6 6 6-6',
+  download: 'M12 4v11 M7 10.5l5 5 5-5 M5 20h14',
+  upload: 'M12 16V4.5 M7 9l5-5 5 5 M5 20h14',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  reverse: 'M7 4v16 M3.5 16.5L7 20l3.5-3.5 M17 20V4 M13.5 7.5L17 4l3.5 3.5',
+  filePlus: 'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z M14 3v5h5 M12 11v6 M9 14h6',
+  square: '<rect x="5" y="5" width="14" height="14" rx="2"/>',
+  arrowRight: 'M5 12h14 M13 6l6 6-6 6',
+};
+
+export function icon(name, size = 20, cls = '') {
+  const body = P[name] || P.doc;
+  const inner = body.startsWith('<') ? body : `<path d="${body}"/>`;
+  return `<svg class="icon ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+}
+
+export const TOOL_ICONS = {
+  merge: 'merge', split: 'split', 'remove-pages': 'trash', 'extract-pages': 'extract', organize: 'grid', scan: 'camera',
+  compress: 'compress', repair: 'bandage', ocr: 'scanText',
+  'jpg-to-pdf': 'image', 'word-to-pdf': 'doc', 'ppt-to-pdf': 'slides', 'excel-to-pdf': 'table', 'html-to-pdf': 'globe',
+  'pdf-to-jpg': 'images', 'pdf-to-word': 'doc', 'pdf-to-ppt': 'slides', 'pdf-to-excel': 'table', 'pdf-to-pdfa': 'archive',
+  rotate: 'rotate', 'page-numbers': 'hash', watermark: 'drop', crop: 'crop', edit: 'pencil',
+  unlock: 'unlock', protect: 'lock', sign: 'signature', redact: 'redact', compare: 'compare',
+  summarize: 'sparkles', translate: 'translate',
+};
