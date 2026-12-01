@@ -157,6 +157,45 @@ kbd { font: 500 .75rem/1 var(--font); padding: 4px 7px; border-radius: 6px; back
   background: var(--elevated); color: var(--label); box-shadow: var(--shadow-md); opacity: 0; transform: scale(.7); transition: opacity .2s, transform .4s var(--spring); }
 .file:hover .remove, .file:focus-within .remove { opacity: 1; transform: none; }
 @media (hover: none) { .remove { opacity: 1; transform: none; } }
+.crop-btn { position: absolute; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 4px; height: 28px; min-width: 28px; justify-content: center; padding: 0 7px; border: 0; border-radius: 99px;
+  color: var(--label); background: var(--material); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); box-shadow: var(--shadow-md);
+  font-size: .75rem; font-weight: 600; opacity: 0; transform: scale(.85); transition: opacity .2s, transform .4s var(--spring); }
+.crop-btn.on { color: #fff; background: var(--accent); opacity: 1; transform: none; }
+.file:hover .crop-btn, .file:focus-within .crop-btn { opacity: 1; transform: none; }
+.crop-btn:active { transform: scale(.9); transition-duration: .1s; }
+@media (hover: none) { .crop-btn { opacity: 1; transform: none; } }
+
+/* Crop sheet */
+.crop-sheet { width: min(760px, 94vw); }
+/* The stage clips the dimming shadow; its padding leaves room for handles at the image edges. */
+.crop-stage { display: grid; place-items: center; padding: 18px; border-radius: 16px; background: #0b0b0d; overflow: hidden; }
+.crop-frame { position: relative; user-select: none; -webkit-user-select: none; touch-action: none; }
+.crop-frame img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.crop-box { position: absolute; cursor: move; outline: none; box-shadow: 0 0 0 9999px rgb(0 0 0 / 55%), inset 0 0 0 1.5px rgb(255 255 255 / 95%); }
+.crop-box.animate { transition: left .45s var(--spring), top .45s var(--spring), width .45s var(--spring), height .45s var(--spring); }
+.crop-box:focus-visible { box-shadow: 0 0 0 9999px rgb(0 0 0 / 55%), inset 0 0 0 2.5px var(--accent); }
+.thirds { position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background: linear-gradient(90deg, transparent calc(33.33% - .5px), #fff calc(33.33% - .5px) calc(33.33% + .5px), transparent 0, transparent calc(66.66% - .5px), #fff calc(66.66% - .5px) calc(66.66% + .5px), transparent 0),
+    linear-gradient(transparent calc(33.33% - .5px), #fff calc(33.33% - .5px) calc(33.33% + .5px), transparent 0, transparent calc(66.66% - .5px), #fff calc(66.66% - .5px) calc(66.66% + .5px), transparent 0); }
+/* Handles: generous invisible hit areas with Photos-style L-shaped corner marks */
+.h { position: absolute; width: 28px; height: 28px; z-index: 1; }
+.h::after { content: ""; position: absolute; border: 0 solid #fff; }
+.h-nw { left: -14px; top: -14px; cursor: nwse-resize; } .h-nw::after { left: 11px; top: 11px; width: 18px; height: 18px; border-width: 4px 0 0 4px; }
+.h-ne { right: -14px; top: -14px; cursor: nesw-resize; } .h-ne::after { right: 11px; top: 11px; width: 18px; height: 18px; border-width: 4px 4px 0 0; }
+.h-se { right: -14px; bottom: -14px; cursor: nwse-resize; } .h-se::after { right: 11px; bottom: 11px; width: 18px; height: 18px; border-width: 0 4px 4px 0; }
+.h-sw { left: -14px; bottom: -14px; cursor: nesw-resize; } .h-sw::after { left: 11px; bottom: 11px; width: 18px; height: 18px; border-width: 0 0 4px 4px; }
+.h-n, .h-s { left: 50%; margin-left: -14px; cursor: ns-resize; } .h-n { top: -14px; } .h-s { bottom: -14px; }
+.h-e, .h-w { top: 50%; margin-top: -14px; cursor: ew-resize; } .h-e { right: -14px; } .h-w { left: -14px; }
+.h-n::after, .h-s::after { left: 6px; top: 11px; width: 16px; height: 4px; background: #fff; border-radius: 2px; }
+.h-s::after { top: 13px; }
+.h-e::after, .h-w::after { top: 6px; left: 11px; width: 4px; height: 16px; background: #fff; border-radius: 2px; }
+.h-e::after { left: 13px; }
+.crop-box.locked .h-n, .crop-box.locked .h-s, .crop-box.locked .h-e, .crop-box.locked .h-w { display: none; }
+.crop-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.crop-tools .seg { min-width: 300px; }
+.crop-size { font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.sheet-actions .spacer { flex: 1; }
+
 .lifted { z-index: 10; cursor: grabbing; background: var(--surface) !important; box-shadow: var(--shadow-lg); }
 .sorting { cursor: grabbing; }
 

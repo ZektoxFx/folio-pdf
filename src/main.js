@@ -4,6 +4,7 @@ import { AI_TOOLS } from './ai.js';
 import { mountEditor } from './editor.js';
 import { icon, TOOL_ICONS } from './icons.js';
 import { sortable } from './sortable.js';
+import { cropDialog, applyCrop } from './crop.js';
 import { openPdfjs, renderPage, download, fmtSize, esc } from './lib.js';
 
 const ALL = [...TOOLS, ...AI_TOOLS];
@@ -106,7 +107,7 @@ function toolPage(tool) {
   const s = { files: carry && accepts(tool, carry) ? [carry] : [], opts: {}, editor: null, busy: false };
   carry = null;
   for (const o of tool.options || []) s.opts[o.key] = o.default;
-  const many = !!tool.multiple, optional = tool.min === 0;
+  const many = !!tool.multiple, optional = tool.min === 0, croppable = tool.accept.startsWith('image');
   const kind = tool.accept === '.pdf' ? 'PDF' : tool.accept.startsWith('image') ? 'image' : tool.accept.split(',').map((a) => a.replace('.', '').toUpperCase()).join(', ');
 
   app.innerHTML = `
@@ -191,14 +192,21 @@ function toolPage(tool) {
           <span class="file-name" title="${esc(f.name)}">${esc(f.name)}</span>
           <span class="file-size">${fmtSize(f.size)}</span>
           <button class="remove" aria-label="Remove ${esc(f.name)}">${icon('close', 14)}</button>
+          ${croppable ? `<button class="crop-btn${f.crop ? ' on' : ''}" aria-label="Crop ${esc(f.name)}" title="Crop">${icon('crop', 15)}${f.crop ? '<span>Cropped</span>' : ''}</button>` : ''}
         </div>`).join('')}
       </div>`;
     canvas.querySelector('.add')?.addEventListener('click', () => input.click());
     const list = canvas.querySelector('.files');
-    list.onclick = (e) => {
-      const b = e.target.closest('.remove');
+    list.onclick = async (e) => {
+      const b = e.target.closest('.remove, .crop-btn');
       if (!b) return;
-      s.files.splice([...list.children].indexOf(b.closest('.file')), 1);
+      const i = [...list.children].indexOf(b.closest('.file'));
+      if (b.classList.contains('remove')) { s.files.splice(i, 1); render(); return; }
+      // Always crop from the untouched original, starting from the previous crop.
+      const f = s.files[i], original = f.original || f;
+      const rect = await cropDialog(original, f.crop);
+      if (!rect) return;
+      s.files[i] = await applyCrop(original, rect);
       render();
     };
     if (many) sortable(list, { item: '.file', onReorder: (from, to) => s.files.splice(to, 0, s.files.splice(from, 1)[0]) });
