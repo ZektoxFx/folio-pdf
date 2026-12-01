@@ -1,4 +1,8 @@
+<p align="center"><img src="public/icon-192.png" width="128" height="128" alt="Folio icon"></p>
+
 # Folio: PDF tools in the browser
+
+**Live:** https://folio-pdf-sable.vercel.app
 
 All 31 tools run locally in the browser, so files are never uploaded. The two AI tools are the exception: they send the chosen PDF to the Anthropic API using your own key.
 
